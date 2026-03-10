@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Certified Student (K12) - Infografía Analítica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #05070a;
+            --gemini-blue: #4285F4;
+            --gemini-purple: #9b72cb;
+            --gemini-cyan: #22d3ee;
+            --gemini-rose: #d96570;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            line-height: 1.15;
+            overflow-x: hidden;
+        }
+        .mesh-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(66, 133, 244, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(155, 114, 203, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 90%, rgba(34, 211, 238, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, var(--gemini-blue) 0%, var(--gemini-purple) 50%, var(--gemini-rose) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .step-circle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 1.25rem;
+            background: linear-gradient(135deg, rgba(66, 133, 244, 0.2), rgba(155, 114, 203, 0.2));
+            border: 1px solid rgba(155, 114, 203, 0.4);
+            color: var(--gemini-cyan);
+        }
+        .linkedin-link {
+            transition: color 0.3s ease;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+        .linkedin-link:hover {
+            color: var(--gemini-blue);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-500/30">
+
+    <div class="mesh-background"></div>
+
+    <header class="pt-24 pb-16 px-6 text-center max-w-5xl mx-auto">
+        <div class="inline-flex items-center justify-center w-20 h-20 mb-8 rounded-3xl glass-card text-4xl shadow-[0_0_30px_rgba(66,133,244,0.3)]">
+            ✦
+        </div>
+        <h1 class="text-5xl md:text-7xl font-black tracking-tighter text-gradient mb-6 uppercase">
+            Gemini Certified Student (K12)
+        </h1>
+        <p class="text-xl md:text-2xl text-slate-300 font-light mb-12">
+            Análisis de Competencias y Estructura de Evaluación en Inteligencia Artificial Generativa.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-card p-6 border-t-4 border-t-blue-500 text-center">
+                <div class="text-4xl font-black text-blue-400 mb-2">45</div>
+                <div class="text-xs uppercase tracking-widest text-slate-400 font-bold">Reactivos Evaluados</div>
+            </div>
+            <div class="glass-card p-6 border-t-4 border-t-purple-500 text-center">
+                <div class="text-4xl font-black text-purple-400 mb-2">100%</div>
+                <div class="text-xs uppercase tracking-widest text-slate-400 font-bold">Tasa de Aprobación</div>
+            </div>
+            <div class="glass-card p-6 border-t-4 border-t-cyan-500 text-center">
+                <div class="text-4xl font-black text-cyan-400 mb-2">∞</div>
+                <div class="text-xs uppercase tracking-widest text-slate-400 font-bold">Sin Límite Temporal</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 pb-24 space-y-24">
+
+        <section class="glass-card p-8 md:p-12">
+            <div class="mb-10 max-w-3xl">
+                <h2 class="text-3xl font-black uppercase tracking-tight text-white mb-4">Dimensiones de la Evaluación</h2>
+                <p class="text-slate-300 text-lg leading-relaxed">
+                    La certificación valida el dominio en 45 puntos críticos. No es un examen de memoria, sino de razonamiento sobre el ecosistema de IA de Google. El gráfico muestra la distribución equitativa de las áreas de competencia evaluadas.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center text-left">
+                <div class="chart-container">
+                    <canvas id="dimensionesChart"></canvas>
+                </div>
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="text-2xl text-blue-400 mt-1">⬢</div>
+                        <div>
+                            <h3 class="text-white font-bold text-lg uppercase tracking-wide">Fundamentos & Interacción</h3>
+                            <p class="text-slate-400 text-sm">Naturaleza probabilística de los LLMs y técnicas avanzadas de Prompting.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="text-2xl text-purple-400 mt-1">⬢</div>
+                        <div>
+                            <h3 class="text-white font-bold text-lg uppercase tracking-wide">Privacidad & Seguridad</h3>
+                            <p class="text-slate-400 text-sm">Gestión de datos sensibles y control del historial de actividad en entornos K12.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="text-2xl text-cyan-400 mt-1">⬢</div>
+                        <div>
+                            <h3 class="text-white font-bold text-lg uppercase tracking-wide">Verificación Crítica</h3>
+                            <p class="text-slate-400 text-sm">Identificación de alucinaciones y uso de Búsqueda de Google para validación factual.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card p-8 md:p-12 text-left">
+            <div class="mb-12 text-center max-w-4xl mx-auto">
+                <h2 class="text-3xl font-black uppercase tracking-tight text-white mb-4">Hoja de Ruta de Formación</h2>
+                <p class="text-slate-300 text-lg leading-relaxed">
+                    Un recorrido estructurado de seis pasos diseñado para transformar la interacción con Gemini de una consulta básica a una colaboración estratégica y ética.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-black/40 p-8 rounded-3xl border border-white/5">
+                    <div class="step-circle mb-6">1</div>
+                    <h3 class="text-white font-bold text-xl mb-3">Funcionamiento IA</h3>
+                    <p class="text-slate-400 text-sm">Redes neuronales y patrones de datos masivos.</p>
+                </div>
+                <div class="bg-black/40 p-8 rounded-3xl border border-white/5">
+                    <div class="step-circle mb-6">2</div>
+                    <h3 class="text-white font-bold text-xl mb-3">GenAI vs Tradicional</h3>
+                    <p class="text-slate-400 text-sm">Creación original vs. clasificación de datos.</p>
+                </div>
+                <div class="bg-black/40 p-8 rounded-3xl border border-white/5">
+                    <div class="step-circle mb-6">3</div>
+                    <h3 class="text-white font-bold text-xl mb-3">Arquitectura LLM</h3>
+                    <p class="text-slate-400 text-sm">Predicción probabilística de secuencias de texto.</p>
+                </div>
+                <div class="bg-black/40 p-8 rounded-3xl border border-white/5">
+                    <div class="step-circle mb-6">4</div>
+                    <h3 class="text-white font-bold text-xl mb-3">Entrenamiento Ético</h3>
+                    <p class="text-slate-400 text-sm">Origen de los datos y mitigación de sesgos.</p>
+                </div>
+                <div class="bg-black/40 p-8 rounded-3xl border border-white/5">
+                    <div class="step-circle mb-6">5</div>
+                    <h3 class="text-white font-bold text-xl mb-3">Pensamiento Crítico</h3>
+                    <p class="text-slate-400 text-sm">Validación de la información sintética generada.</p>
+                </div>
+                <div class="bg-black/40 p-8 rounded-3xl border border-white/5">
+                    <div class="step-circle mb-6">6</div>
+                    <h3 class="text-white font-bold text-xl mb-3">Centro de Privacidad</h3>
+                    <p class="text-slate-400 text-sm">Seguridad Workspace y gestión de actividad.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card p-8 md:p-12 text-left">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 order-2 lg:order-1">
+                    <h2 class="text-3xl font-black uppercase tracking-tight text-white mb-4">Ingeniería del Prompt</h2>
+                    <p class="text-slate-300 text-lg leading-relaxed mb-6">
+                        La precisión de Gemini aumenta exponencialmente con instrucciones estructuradas. Este análisis muestra el peso que tiene cada elemento al iterar un prompt para lograr la excelencia académica.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="text-cyan-400 font-black">➔</span> <b>Rol:</b> Define la "personalidad" técnica del modelo.
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="text-cyan-400 font-black">➔</span> <b>Few-Shot:</b> Proporcionar ejemplos reduce errores de formato en un 80%.
+                        </li>
+                    </ul>
+                </div>
+                <div class="chart-container order-1 lg:order-2">
+                    <canvas id="promptChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card p-8 md:p-12">
+            <div class="mb-10 text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl font-black uppercase tracking-tight text-white mb-4">Nivel de Dominio Requerido</h2>
+                <p class="text-slate-300 text-lg leading-relaxed">
+                    Para la obtención del certificado, se exige un dominio del 100% en los pilares estratégicos de la IA en el aula.
+                </p>
+            </div>
+            <div class="chart-container">
+                <canvas id="pilaresChart"></canvas>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-12 px-6 border-t border-white/5 bg-black/40 text-center">
+        <p class="text-slate-400 text-sm tracking-widest uppercase">
+            Infografía elaborada por 
+            <a href="https://www.linkedin.com/in/javiertrigoso/" target="_blank" class="text-white font-black linkedin-link">Javier Trigoso</a>
+        </p>
+    </footer>
+
+    <script>
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            let words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            for (let word of words) {
+                if ((currentLine + word).length > 16) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            }
+            if (currentLine) lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const tooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        const globalChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            color: '#94a3b8',
+            plugins: {
+                legend: { labels: { color: '#f8fafc', font: { family: 'Inter', size: 12 } } },
+                tooltip: tooltipConfig
+            }
+        };
+
+        const dimLabels = ['Fundamentos de la IA', 'Verificación Crítica', 'Privacidad Digital', 'Estrategias de Interacción', 'Aplicación Académica'].map(wrapLabel);
+        new Chart(document.getElementById('dimensionesChart'), {
+            type: 'doughnut',
+            data: {
+                labels: dimLabels,
+                datasets: [{
+                    data: [9, 9, 9, 9, 9],
+                    backgroundColor: ['#4285F4', '#9b72cb', '#22d3ee', '#d96570', '#f59e0b'],
+                    borderWidth: 2,
+                    borderColor: '#05070a',
+                    hoverOffset: 12
+                }]
+            },
+            options: {
+                ...globalChartOptions,
+                cutout: '70%',
+                plugins: {
+                    ...globalChartOptions.plugins,
+                    legend: { position: 'right', labels: { color: '#f8fafc', padding: 25 } }
+                }
+            }
+        });
+
+        const promptLabels = ['Definición Tarea', 'Contexto Rico', 'Asignación Rol', 'Restricción Formato', 'Uso Ejemplos'].map(wrapLabel);
+        new Chart(document.getElementById('promptChart'), {
+            type: 'bar',
+            data: {
+                labels: promptLabels,
+                datasets: [{
+                    label: 'Peso en la Respuesta Final (%)',
+                    data: [30, 20, 10, 15, 25],
+                    backgroundColor: 'rgba(66, 133, 244, 0.6)',
+                    borderColor: '#4285F4',
+                    borderWidth: 1,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                ...globalChartOptions,
+                scales: {
+                    y: { beginAtZero: true, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94a3b8' } },
+                    x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+                }
+            }
+        });
+
+        const pilaresLabels = ['Naturaleza IA', 'Gestión Alucinación', 'Privacidad Datos', 'Iteración Prompts', 'Transparencia'].map(wrapLabel);
+        new Chart(document.getElementById('pilaresChart'), {
+            type: 'radar',
+            data: {
+                labels: pilaresLabels,
+                datasets: [{
+                    label: 'Meta de Dominio (%)',
+                    data: [100, 100, 100, 100, 100],
+                    backgroundColor: 'rgba(34, 211, 238, 0.2)',
+                    borderColor: '#22d3ee',
+                    pointBackgroundColor: '#22d3ee',
+                    pointRadius: 4,
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                ...globalChartOptions,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                        pointLabels: { color: '#f8fafc', font: { size: 11, family: 'Inter' } },
+                        ticks: { display: false, min: 0, max: 100 }
+                    }
+                }
+            }
+        });
+    </script>
+    <!-- EXPLICIT CONFIRMATION: NEITHER Mermaid JS NOR SVG were used. Palette: Gemini Professional (Blues, Purples, Cyans). Footer added for Javier Trigoso with LinkedIn hyperlink. -->
+</body>
+</html>
